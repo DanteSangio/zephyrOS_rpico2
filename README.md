@@ -20,12 +20,15 @@ workspace notes: [`~/zephyrproject/README.md`](../../README.md).
 
 ```bash
 cd ~/zephyrproject/apps/pico2-app
-source ~/zephyrproject/.venv/bin/activate
 
 make build      # west build -p always -b rpi_pico2/rp2350a/m33_0 .
 make flash      # west flash --runner jlink
 make debug      # west debug --runner jlink --tui
 ```
+
+The Makefile calls `west` from `~/zephyrproject/.venv` directly, so activating
+the venv is optional for these targets. Activate it
+(`source ~/zephyrproject/.venv/bin/activate`) when you run `west` yourself.
 
 `make build` uses `debug.conf`, which enables GDB thread awareness, `-Og`
 optimisation, and the RTT log backend. Build a plain release image with:
