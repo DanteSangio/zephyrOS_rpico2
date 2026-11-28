@@ -24,6 +24,7 @@ cd ~/zephyrproject/apps/pico2-app
 make build      # west build -p always -b rpi_pico2/rp2350a/m33_0 .
 make flash      # west flash --runner jlink
 make debug      # west debug --runner jlink --tui
+make monit      # tmux: USB console + shell | UART0 logs (tio, both channels)
 ```
 
 The Makefile calls `west` from `~/zephyrproject/.venv` directly, so activating
